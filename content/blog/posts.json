@@ -1,0 +1,258 @@
+[
+  {
+    "slug": "spring-boot-jwt-authentication-email-otp",
+    "title": "Spring Boot JWT Authentication with Email OTP Verification",
+    "short": "Spring Boot JWT login with email OTP",
+    "crumb": "JWT with Email OTP",
+    "lede": "A complete, working guide to sign up, email verification and stateless login for a Spring Boot REST API, using Spring Security 6 and jjwt.",
+    "tag": "Spring Security",
+    "date": "2026-09-30",
+    "dateText": "Sep 30, 2026",
+    "minutes": 8,
+    "logo": "springsecurity",
+    "art": "otp",
+    "alt": "Six keycaps spelling the code 482913 below a Spring Security shield",
+    "toc": [
+      [
+        "overview",
+        "What we are building"
+      ],
+      [
+        "setup",
+        "Project setup"
+      ],
+      [
+        "user-entity",
+        "The user entity"
+      ],
+      [
+        "otp",
+        "Generating the OTP"
+      ],
+      [
+        "jwt",
+        "Creating JWTs"
+      ],
+      [
+        "filter",
+        "The JWT filter"
+      ],
+      [
+        "security-config",
+        "Security configuration"
+      ],
+      [
+        "endpoints",
+        "Auth endpoints"
+      ],
+      [
+        "testing",
+        "Testing with curl"
+      ],
+      [
+        "checklist",
+        "Production checklist"
+      ]
+    ],
+    "meta": {
+      "title": "Spring Boot JWT Authentication with Email OTP | Anurag Nepal",
+      "description": "Step by step JWT authentication in Spring Boot 3 with Spring Security 6, jjwt and email OTP verification. Full code for sign up, verify and login.",
+      "ogTitle": "Spring Boot JWT Authentication with Email OTP Verification",
+      "ogDescription": "Build sign up, email verification and stateless login for a Spring Boot REST API with Spring Security 6 and jjwt.",
+      "twitterDescription": "Build sign up, email verification and stateless login for a Spring Boot REST API.",
+      "published": "2026-09-30T00:00:00+05:45",
+      "modified": "2026-09-30T00:00:00+05:45",
+      "tags": [
+        "Spring Boot",
+        "JWT",
+        "OTP"
+      ]
+    },
+    "cta": [
+      "Need this in your product?",
+      "I build secure Spring Boot backends for startups and businesses, from authentication to payments and AI features. Tell me about your project and I will get back to you with next steps."
+    ],
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "@id": "https://anuragnepal.com.np/blog/spring-boot-jwt-authentication-email-otp/#article",
+          "headline": "Spring Boot JWT Authentication with Email OTP Verification",
+          "description": "Step by step guide to JWT authentication in Spring Boot 3 with Spring Security 6, jjwt and email OTP verification.",
+          "image": "https://anuragnepal.com.np/assets/og/spring-boot-jwt-authentication-email-otp.png",
+          "datePublished": "2026-09-30T00:00:00+05:45",
+          "dateModified": "2026-09-30T00:00:00+05:45",
+          "author": {
+            "@type": "Person",
+            "@id": "https://anuragnepal.com.np/#person",
+            "name": "Anurag Nepal",
+            "url": "https://anuragnepal.com.np/"
+          },
+          "publisher": {
+            "@id": "https://anuragnepal.com.np/#person"
+          },
+          "mainEntityOfPage": "https://anuragnepal.com.np/blog/spring-boot-jwt-authentication-email-otp/",
+          "keywords": [
+            "Spring Boot",
+            "JWT",
+            "Spring Security",
+            "OTP",
+            "email verification",
+            "REST API"
+          ],
+          "articleSection": "Spring Security",
+          "inLanguage": "en"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://anuragnepal.com.np/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://anuragnepal.com.np/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Spring Boot JWT Authentication with Email OTP Verification"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "spring-ai-ollama-local-llm-docker",
+    "title": "Run a Local LLM in Spring Boot with Spring AI, Ollama and Docker",
+    "short": "Run a local LLM in Spring Boot",
+    "crumb": "Spring AI with Ollama",
+    "lede": "Add AI features to a Spring Boot app without paying per token or sending data to a third party. We will run a model locally with Ollama and call it through Spring AI.",
+    "tag": "Spring AI",
+    "date": "2026-09-30",
+    "dateText": "Sep 30, 2026",
+    "minutes": 6,
+    "logo": "ollama",
+    "art": "llm",
+    "alt": "Spring and Docker keycaps connected to a large Ollama keycap",
+    "toc": [
+      [
+        "why-local",
+        "Why run it locally"
+      ],
+      [
+        "ollama",
+        "Start Ollama in Docker"
+      ],
+      [
+        "setup",
+        "Add Spring AI"
+      ],
+      [
+        "config",
+        "Configure the model"
+      ],
+      [
+        "chatclient",
+        "Call it with ChatClient"
+      ],
+      [
+        "structured",
+        "Structured output"
+      ],
+      [
+        "endpoint",
+        "REST endpoint"
+      ],
+      [
+        "compose",
+        "Docker Compose"
+      ],
+      [
+        "tips",
+        "Tips for production"
+      ]
+    ],
+    "meta": {
+      "title": "Local LLM in Spring Boot with Spring AI and Ollama | Anurag Nepal",
+      "description": "Learn how to run an LLM locally with Ollama in Docker and call it from Spring Boot using Spring AI ChatClient, including structured output and Docker Compose.",
+      "ogTitle": "Run a Local LLM in Spring Boot with Spring AI, Ollama and Docker",
+      "ogDescription": "Add AI features to a Spring Boot app without paying per token: run a model locally with Ollama and call it through Spring AI.",
+      "twitterDescription": "Run a model locally with Ollama and call it from Spring Boot through Spring AI.",
+      "published": "2026-09-30T00:00:00+05:45",
+      "modified": "2026-09-30T00:00:00+05:45",
+      "tags": [
+        "Spring AI",
+        "Ollama",
+        "Docker"
+      ]
+    },
+    "cta": [
+      "Want AI features in your product?",
+      "I help businesses add LLM powered features to their Spring Boot backends, with hosted or self-hosted models. Tell me what you have in mind and I will get back to you with next steps."
+    ],
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "@id": "https://anuragnepal.com.np/blog/spring-ai-ollama-local-llm-docker/#article",
+          "headline": "Run a Local LLM in Spring Boot with Spring AI, Ollama and Docker",
+          "description": "Run an LLM locally with Ollama in Docker and call it from Spring Boot using Spring AI ChatClient, including structured output and Docker Compose.",
+          "image": "https://anuragnepal.com.np/assets/og/spring-ai-ollama-local-llm-docker.png",
+          "datePublished": "2026-09-30T00:00:00+05:45",
+          "dateModified": "2026-09-30T00:00:00+05:45",
+          "author": {
+            "@type": "Person",
+            "@id": "https://anuragnepal.com.np/#person",
+            "name": "Anurag Nepal",
+            "url": "https://anuragnepal.com.np/"
+          },
+          "publisher": {
+            "@id": "https://anuragnepal.com.np/#person"
+          },
+          "mainEntityOfPage": "https://anuragnepal.com.np/blog/spring-ai-ollama-local-llm-docker/",
+          "keywords": [
+            "Spring AI",
+            "Ollama",
+            "Spring Boot",
+            "local LLM",
+            "Docker",
+            "Llama"
+          ],
+          "articleSection": "Spring AI",
+          "inLanguage": "en"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://anuragnepal.com.np/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://anuragnepal.com.np/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Run a Local LLM in Spring Boot with Spring AI, Ollama and Docker"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

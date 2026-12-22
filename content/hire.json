@@ -1,0 +1,147 @@
+{
+  "title": "Hire a Freelance Spring Boot Developer | Anurag Nepal",
+  "description": "Hire Anurag Nepal, a freelance Java and Spring Boot developer, to build secure REST APIs, microservices, Kafka messaging and AI features. Remote, worldwide, fixed quote per milestone.",
+  "ogTitle": "Hire a Freelance Spring Boot Developer",
+  "ogDescription": "Secure REST APIs, microservices, Kafka messaging and AI features built with Java and Spring Boot. Remote, worldwide.",
+  "twitterDescription": "Secure REST APIs, microservices, Kafka messaging and AI features built with Java and Spring Boot.",
+  "faq": [
+    {
+      "title": "Before you hire",
+      "items": [
+        {
+          "q": "Why hire a freelancer instead of an agency?",
+          "a": "You work directly with the developer writing your code. There are no account managers or handoffs between teams, decisions are made quickly, and you avoid agency overhead."
+        },
+        {
+          "q": "Can I see your code before hiring you?",
+          "a": "Yes. Every featured project is public on GitHub, so you can read the code, the structure and the commit history and judge the quality for yourself."
+        },
+        {
+          "q": "What do you need from me to get started?",
+          "a": "A short description of your product, who uses it, what already exists and any deadlines. Designs, API docs or repository access help, but they are not needed for the first call."
+        },
+        {
+          "q": "Can you sign an NDA?",
+          "a": "Yes. I am happy to sign an NDA before you share the details of your product."
+        }
+      ]
+    },
+    {
+      "title": "Working together",
+      "items": [
+        {
+          "q": "Can you join my existing team?",
+          "a": "Yes. I can work inside your repository, follow your code style and review process, and join standups or planning calls when that is useful."
+        },
+        {
+          "q": "Do you also build the frontend?",
+          "a": "My focus is the backend. I build clean, documented APIs that your web or mobile developer can plug into, and I work closely with them so the integration goes smoothly."
+        }
+      ]
+    }
+  ],
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://anuragnepal.com.np/hire-spring-boot-developer/#webpage",
+        "url": "https://anuragnepal.com.np/hire-spring-boot-developer/",
+        "name": "Hire a Freelance Spring Boot Developer | Anurag Nepal",
+        "isPartOf": {
+          "@id": "https://anuragnepal.com.np/#website"
+        },
+        "about": {
+          "@id": "https://anuragnepal.com.np/hire-spring-boot-developer/#service"
+        },
+        "dateModified": "2026-09-30",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://anuragnepal.com.np/hire-spring-boot-developer/#service",
+        "name": "Freelance Java and Spring Boot development",
+        "serviceType": "Backend software development",
+        "description": "Design and development of secure, scalable backends with Java and Spring Boot: REST APIs, authentication and payments, microservices with Kafka, and AI features with Spring AI.",
+        "provider": {
+          "@type": "Person",
+          "@id": "https://anuragnepal.com.np/#person",
+          "name": "Anurag Nepal",
+          "url": "https://anuragnepal.com.np/"
+        },
+        "areaServed": "Worldwide",
+        "url": "https://anuragnepal.com.np/hire-spring-boot-developer/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://anuragnepal.com.np/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Hire me"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://anuragnepal.com.np/hire-spring-boot-developer/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why hire a freelancer instead of an agency?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You work directly with the developer writing your code. There are no account managers or handoffs between teams, decisions are made quickly, and you avoid agency overhead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I see your code before hiring you?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every featured project is public on GitHub, so you can read the code, the structure and the commit history and judge the quality for yourself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do you need from me to get started?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A short description of your product, who uses it, what already exists and any deadlines. Designs, API docs or repository access help, but they are not needed for the first call."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you sign an NDA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. I am happy to sign an NDA before you share the details of your product."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you join my existing team?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. I can work inside your repository, follow your code style and review process, and join standups or planning calls when that is useful."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you also build the frontend?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "My focus is the backend. I build clean, documented APIs that your web or mobile developer can plug into, and I work closely with them so the integration goes smoothly."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

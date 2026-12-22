@@ -1,0 +1,167 @@
+<p>When I built <a href="https://github.com/Anurag-Nepal/DishGenie-AI-receipe-Generator" target="_blank" rel="noopener">DishGenie</a>, an API that turns a list of ingredients into a recipe, I wanted the whole thing to run on my own machine: no API keys, no usage bills, and no user data leaving the server. Spring AI and Ollama make that surprisingly simple. This guide walks through the same setup with current versions.</p>
+
+<h2 id="why-local">Why run the model locally</h2>
+<ul>
+  <li><strong>Privacy.</strong> Prompts and responses never leave your infrastructure, which matters for health, finance and internal company data.</li>
+  <li><strong>Predictable cost.</strong> You pay for hardware, not per token, so heavy usage does not surprise you at the end of the month.</li>
+  <li><strong>Offline development.</strong> Your team can build and test AI features without shared API keys or rate limits.</li>
+  <li><strong>Easy to swap.</strong> Spring AI uses the same <code>ChatClient</code> API for Ollama, OpenAI, Anthropic and others, so moving to a hosted model later is mostly a config change.</li>
+</ul>
+
+<h2 id="ollama">Start Ollama in Docker</h2>
+<p>Ollama serves open models behind a simple HTTP API on port 11434. Run it in a container with a named volume so downloaded models survive restarts:</p>
+<pre><code class="language-bash">docker run -d --name ollama \
+  -p 11434:11434 \
+  -v ollama:/root/.ollama \
+  ollama/ollama
+
+# Download a model (a few GB, only needed once)
+docker exec -it ollama ollama pull llama3.2
+
+# Quick check that it answers
+docker exec -it ollama ollama run llama3.2 "Say hello in one sentence"</code></pre>
+<p>DishGenie originally used Llama 2. Newer models like <code>llama3.2</code> are faster and follow instructions better, but any model from the Ollama library works with the code below.</p>
+
+<h2 id="setup">Add Spring AI to your project</h2>
+<p>Import the Spring AI BOM so all Spring AI modules share one version, then add the Ollama starter:</p>
+<pre><code class="language-xml">&lt;dependencyManagement&gt;
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-ai-bom&lt;/artifactId&gt;
+  &lt;version&gt;1.0.0&lt;/version&gt;
+  &lt;type&gt;pom&lt;/type&gt;
+  &lt;scope&gt;import&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
+&lt;/dependencyManagement&gt;
+
+&lt;dependencies&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-ai-starter-model-ollama&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;</code></pre>
+<p>Use the latest Spring AI release that matches your Spring Boot version. The code in this post works with 1.0 and later.</p>
+
+<h2 id="config">Configure the model</h2>
+<pre><code class="language-yaml">spring:
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      init:
+        pull-model-strategy: when_missing   # download the model on startup if needed
+      chat:
+        options:
+model: llama3.2
+temperature: 0.7</code></pre>
+<p>A lower temperature gives more consistent answers. For structured output like the recipe below, values between 0.2 and 0.7 work well.</p>
+
+<h2 id="chatclient">Call the model with ChatClient</h2>
+<p>Spring Boot auto-configures a <code>ChatClient.Builder</code>. Build a client once with a default system prompt, then reuse it:</p>
+<pre><code class="language-java">@Service
+public class RecipeService {
+
+    private final ChatClient chatClient;
+
+    public RecipeService(ChatClient.Builder builder) {
+        this.chatClient = builder
+      .defaultSystem("""
+              You are a helpful chef. Suggest recipes that only use the
+              ingredients given plus common pantry staples like salt, oil and water.
+              """)
+      .build();
+    }
+
+    public String suggest(List&lt;String&gt; ingredients) {
+        return chatClient.prompt()
+      .user(u -&gt; u.text("Suggest one recipe using: {ingredients}")
+              .param("ingredients", String.join(", ", ingredients)))
+      .call()
+      .content();
+    }
+}</code></pre>
+<p>Using a template parameter instead of string concatenation keeps prompts readable and makes it clear which part of the prompt came from the user.</p>
+
+<h2 id="structured">Get structured output</h2>
+<p>Free text is hard to use in an API. Spring AI can map the model's answer straight into a Java record. It adds format instructions to the prompt and parses the JSON response for you:</p>
+<pre><code class="language-java">public record Recipe(
+        String title,
+        List&lt;String&gt; ingredients,
+        List&lt;String&gt; steps,
+        int totalMinutes) {}
+
+public Recipe generate(List&lt;String&gt; ingredients) {
+    return chatClient.prompt()
+  .user(u -&gt; u.text("Create one recipe using: {ingredients}")
+          .param("ingredients", String.join(", ", ingredients)))
+  .call()
+  .entity(Recipe.class);
+}</code></pre>
+<p>Smaller local models occasionally return invalid JSON. Catch the exception and retry once, or fall back to a friendly error, rather than letting a 500 reach your users.</p>
+
+<h2 id="endpoint">Expose a REST endpoint</h2>
+<pre><code class="language-java">public record RecipeRequest(@NotEmpty @Size(max = 20) List&lt;@NotBlank String&gt; ingredients) {}
+
+@RestController
+@RequestMapping("/api/recipes")
+public class RecipeController {
+
+    private final RecipeService recipeService;
+
+    public RecipeController(RecipeService recipeService) {
+        this.recipeService = recipeService;
+    }
+
+    @PostMapping
+    public Recipe create(@Valid @RequestBody RecipeRequest request) {
+        return recipeService.generate(request.ingredients());
+    }
+}</code></pre>
+<p>Try it:</p>
+<pre><code class="language-bash">curl -s -X POST localhost:8080/api/recipes \
+  -H "Content-Type: application/json" \
+  -d '{"ingredients":["rice","eggs","spring onion","soy sauce"]}'</code></pre>
+<pre><code class="language-json">{
+  "title": "Quick Egg Fried Rice",
+  "ingredients": ["2 cups cooked rice", "2 eggs", "2 spring onions", "1 tbsp soy sauce", "1 tbsp oil"],
+  "steps": ["Heat the oil in a wok...", "Scramble the eggs...", "Add the rice and soy sauce..."],
+  "totalMinutes": 15
+}</code></pre>
+
+<h2 id="compose">Run everything with Docker Compose</h2>
+<p>For a team or a server, put the app and Ollama in one Compose file. Inside the Compose network the app reaches Ollama by its service name:</p>
+<pre><code class="language-yaml">services:
+  ollama:
+    image: ollama/ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_AI_OLLAMA_BASE_URL: http://ollama:11434
+    depends_on:
+      - ollama
+
+volumes:
+  ollama:</code></pre>
+<p>Run <code>docker compose up -d</code>. With <code>pull-model-strategy: when_missing</code>, the app downloads the model on its first start.</p>
+
+<h2 id="tips">Tips for production</h2>
+<ul>
+  <li><strong>Size the hardware for the model.</strong> Small models (1B to 3B parameters) run on a CPU. For 7B and larger, a GPU makes responses many times faster. Ollama supports NVIDIA GPUs in Docker with <code>--gpus=all</code>.</li>
+  <li><strong>Expect a slow first request.</strong> The model loads into memory on first use, so increase your HTTP client timeouts and consider a warm-up call at startup.</li>
+  <li><strong>Stream long answers.</strong> Replace <code>.call()</code> with <code>.stream().content()</code> to send tokens to the client as they are generated.</li>
+  <li><strong>Treat user input as untrusted.</strong> Validate lengths, keep instructions in the system prompt, and never let model output run code or queries directly.</li>
+  <li><strong>Keep Ollama private.</strong> Do not expose port 11434 to the internet. Only your app should be able to reach it.</li>
+</ul>
+<p>That is all it takes to ship a private, self-hosted AI feature with the Spring tools you already know.</p>

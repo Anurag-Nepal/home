@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Pricing",
+    "items": [
+      {
+        "q": "How much does a project cost?",
+        "a": "Every project gets a fixed quote based on its scope, not a vague estimate. After a short call I send a written plan that splits the work into milestones, each with its own price, so you know the full cost before anything starts."
+      },
+      {
+        "q": "How do payments work?",
+        "a": "You pay per milestone, as agreed in the quote. Each milestone ends with working software you can try yourself, so you only pay for progress you have already seen."
+      },
+      {
+        "q": "Do you also work hourly?",
+        "a": "Yes, for ongoing work such as maintenance, small changes or joining your team long term. For a clearly defined project, a fixed quote per milestone is usually simpler for both of us."
+      }
+    ]
+  },
+  {
+    "title": "Process",
+    "items": [
+      {
+        "q": "How do we get started?",
+        "a": "Send a message through the contact form or email me with what you are building and where you need help. I reply with a few questions and a time for a short call, then send a written plan and quote."
+      },
+      {
+        "q": "How long does a project take?",
+        "a": "It depends on the scope, and you will know before we start: every milestone in the quote has its own timeline. Work ships in small steps with working demos, so you see progress along the way instead of waiting for one big reveal."
+      },
+      {
+        "q": "How will I know how things are going?",
+        "a": "You get regular written updates, access to the code as it is written and a working demo at the end of every milestone. If a decision is needed or something changes, you hear about it right away, not at the deadline."
+      },
+      {
+        "q": "What happens after launch?",
+        "a": "I stay available for bug fixes, small changes and the next feature. Many projects continue as ongoing work once the first version is live."
+      }
+    ]
+  },
+  {
+    "title": "Working together",
+    "items": [
+      {
+        "q": "Do you work with clients outside Nepal?",
+        "a": "Yes. I work remotely with clients worldwide and communicate in English over email, chat and video calls. We agree on a regular time for calls that suits your time zone."
+      },
+      {
+        "q": "Can you work on an existing codebase?",
+        "a": "Yes. I start by running your project locally and reading through the code, then make small, tested changes so nothing that already works breaks."
+      },
+      {
+        "q": "Who owns the code?",
+        "a": "You do. The code lives in your repository from the first commit, and you own all of it once the work is paid for."
+      }
+    ]
+  },
+  {
+    "title": "Tech",
+    "items": [
+      {
+        "q": "What kind of projects do you take on?",
+        "a": "Backend work in Java and Spring Boot: new REST APIs, features for an existing Spring app, authentication and payments, microservices with Kafka, and AI features with Spring AI. I focus on the server side and work alongside your frontend developer or team."
+      },
+      {
+        "q": "Which technologies do you use?",
+        "a": "Java and Spring Boot at the core, with Spring Security, Spring Data JPA and Hibernate, PostgreSQL or MySQL for data, Kafka and Redis for messaging and caching, Docker for deployment and Spring AI for LLM features."
+      },
+      {
+        "q": "Do you write tests and documentation?",
+        "a": "Yes. The important paths are covered by automated tests, your frontend team gets API documentation to build against, and the repository includes a README that explains how to run and deploy it."
+      }
+    ]
+  }
+]

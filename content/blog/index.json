@@ -1,0 +1,56 @@
+{
+  "title": "Blog: Spring Boot, Java and Backend Guides | Anurag Nepal",
+  "description": "Practical Spring Boot and Java backend guides from real client projects: authentication, security, microservices, Kafka, Redis and AI with Spring AI.",
+  "ogTitle": "Blog: Spring Boot, Java and Backend Guides",
+  "ogDescription": "Practical Spring Boot and Java backend guides from real projects.",
+  "ogImage": "https://anuragnepal.com.np/og-image.png",
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": "https://anuragnepal.com.np/blog/#blog",
+        "url": "https://anuragnepal.com.np/blog/",
+        "name": "Anurag Nepal Blog",
+        "description": "Practical Spring Boot and Java backend guides from real projects.",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "@id": "https://anuragnepal.com.np/#person",
+          "name": "Anurag Nepal",
+          "url": "https://anuragnepal.com.np/"
+        },
+        "blogPost": [
+          {
+            "@type": "BlogPosting",
+            "headline": "Spring Boot JWT Authentication with Email OTP Verification",
+            "url": "https://anuragnepal.com.np/blog/spring-boot-jwt-authentication-email-otp/",
+            "datePublished": "2026-09-30"
+          },
+          {
+            "@type": "BlogPosting",
+            "headline": "Run a Local LLM in Spring Boot with Spring AI, Ollama and Docker",
+            "url": "https://anuragnepal.com.np/blog/spring-ai-ollama-local-llm-docker/",
+            "datePublished": "2026-09-30"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://anuragnepal.com.np/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog"
+          }
+        ]
+      }
+    ]
+  }
+}

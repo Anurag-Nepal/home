@@ -1,0 +1,247 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://anuragnepal.com.np/#website",
+      "url": "https://anuragnepal.com.np/",
+      "name": "Anurag Nepal",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://anuragnepal.com.np/#person"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://anuragnepal.com.np/#profilepage",
+      "url": "https://anuragnepal.com.np/",
+      "name": "Anurag Nepal | Freelance Java & Spring Boot Developer",
+      "isPartOf": {
+        "@id": "https://anuragnepal.com.np/#website"
+      },
+      "mainEntity": {
+        "@id": "https://anuragnepal.com.np/#person"
+      },
+      "primaryImageOfPage": "https://anuragnepal.com.np/og-image.png",
+      "dateModified": "2026-09-30",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://anuragnepal.com.np/#person",
+      "name": "Anurag Nepal",
+      "givenName": "Anurag",
+      "familyName": "Nepal",
+      "url": "https://anuragnepal.com.np/",
+      "image": "https://anuragnepal.com.np/og-image.png",
+      "jobTitle": "Java and Spring Boot Developer",
+      "description": "Freelance Java and Spring Boot developer in Kathmandu, Nepal, building secure, scalable REST APIs, microservices and AI features with Java and Spring Boot.",
+      "email": "mailto:anuragnepal2062@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Kathmandu",
+        "addressRegion": "Bagmati",
+        "addressCountry": "NP"
+      },
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Kathmandu, Nepal"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/anurag-nepal/",
+        "https://github.com/Anurag-Nepal",
+        "https://x.com/anuragnepal2062"
+      ],
+      "knowsAbout": [
+        "Java",
+        "Spring Boot",
+        "Spring Security",
+        "Spring Data JPA",
+        "Hibernate",
+        "Spring AI",
+        "Apache Kafka",
+        "Redis",
+        "MySQL",
+        "PostgreSQL",
+        "Microservices",
+        "Docker",
+        "Spring Cloud",
+        "Keycloak",
+        "Netty",
+        "Message Queues",
+        "REST APIs",
+        "JWT Authentication"
+      ],
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Backend and REST API development"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Authentication and payment integration"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Microservices and event-driven systems"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "AI and LLM feature integration"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://anuragnepal.com.np/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does a project cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every project gets a fixed quote based on its scope, not a vague estimate. After a short call I send a written plan that splits the work into milestones, each with its own price, so you know the full cost before anything starts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do payments work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You pay per milestone, as agreed in the quote. Each milestone ends with working software you can try yourself, so you only pay for progress you have already seen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you also work hourly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for ongoing work such as maintenance, small changes or joining your team long term. For a clearly defined project, a fixed quote per milestone is usually simpler for both of us."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do we get started?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Send a message through the contact form or email me with what you are building and where you need help. I reply with a few questions and a time for a short call, then send a written plan and quote."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a project take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the scope, and you will know before we start: every milestone in the quote has its own timeline. Work ships in small steps with working demos, so you see progress along the way instead of waiting for one big reveal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How will I know how things are going?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You get regular written updates, access to the code as it is written and a working demo at the end of every milestone. If a decision is needed or something changes, you hear about it right away, not at the deadline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after launch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I stay available for bug fixes, small changes and the next feature. Many projects continue as ongoing work once the first version is live."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you work with clients outside Nepal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. I work remotely with clients worldwide and communicate in English over email, chat and video calls. We agree on a regular time for calls that suits your time zone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you work on an existing codebase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. I start by running your project locally and reading through the code, then make small, tested changes so nothing that already works breaks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who owns the code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You do. The code lives in your repository from the first commit, and you own all of it once the work is paid for."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What kind of projects do you take on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Backend work in Java and Spring Boot: new REST APIs, features for an existing Spring app, authentication and payments, microservices with Kafka, and AI features with Spring AI. I focus on the server side and work alongside your frontend developer or team."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which technologies do you use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Java and Spring Boot at the core, with Spring Security, Spring Data JPA and Hibernate, PostgreSQL or MySQL for data, Kafka and Redis for messaging and caching, Docker for deployment and Spring AI for LLM features."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you write tests and documentation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The important paths are covered by automated tests, your frontend team gets API documentation to build against, and the repository includes a README that explains how to run and deploy it."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "EverestMQ",
+      "description": "Message broker built from scratch in Java and Netty with a custom binary protocol, append only topic logs, crash recovery, long polling consumers and configurable acknowledgment policies.",
+      "codeRepository": "https://github.com/Anurag-Nepal/EverestMQ",
+      "programmingLanguage": "Java",
+      "author": {
+        "@id": "https://anuragnepal.com.np/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Event-Driven Microservices",
+      "description": "Microservices platform with Spring Cloud Gateway, Eureka, Keycloak OAuth2 and JWT, Redis rate limiting, Resilience4J circuit breakers and Kafka based asynchronous job processing.",
+      "codeRepository": "https://github.com/Anurag-Nepal/Event-Driven-Microservices-with-Spring-Cloud-Gateway-and-Kafka",
+      "programmingLanguage": "Java",
+      "author": {
+        "@id": "https://anuragnepal.com.np/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "DishGenie",
+      "description": "AI recipe generator API built with Spring Boot and Spring AI, running Llama 2 locally in an Ollama Docker container.",
+      "codeRepository": "https://github.com/Anurag-Nepal/DishGenie-AI-receipe-Generator",
+      "programmingLanguage": "Java",
+      "author": {
+        "@id": "https://anuragnepal.com.np/#person"
+      }
+    }
+  ]
+}

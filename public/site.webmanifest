@@ -1,0 +1,14 @@
+{
+  "name": "Anurag Nepal | Freelance Backend Developer",
+  "short_name": "Anurag Nepal",
+  "description": "Freelance Java and Spring Boot developer building secure, scalable backends.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#25313c",
+  "theme_color": "#25313c",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
