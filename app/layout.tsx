@@ -10,7 +10,8 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 export const metadata: Metadata = {
   metadataBase: new URL('https://anuragnepal.com.np'),
   authors: [{ name: 'Anurag Nepal' }],
-  icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
+  // Raise the number when a logo or share image changes, so caches fetch the new one.
+  icons: { icon: '/favicon.svg?v=2', apple: '/apple-touch-icon.png?v=2' },
   manifest: '/site.webmanifest',
 };
 

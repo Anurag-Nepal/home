@@ -18,8 +18,8 @@ export const metadata: Metadata = {
   description: hire.description,
   robots,
   alternates: alternates(PATH),
-  openGraph: { type: 'website', url: PATH, siteName: 'Anurag Nepal', title: hire.ogTitle, description: hire.ogDescription, images: [{ url: '/og-image.png', width: 1200, height: 630 }] },
-  twitter: { card: 'summary_large_image', creator: '@anuragnepal2062', title: hire.ogTitle, description: hire.twitterDescription, images: ['/og-image.png'] },
+  openGraph: { type: 'website', url: PATH, siteName: 'Anurag Nepal', title: hire.ogTitle, description: hire.ogDescription, images: [{ url: '/og-image.png?v=2', width: 1200, height: 630 }] },
+  twitter: { card: 'summary_large_image', creator: '@anuragnepal2062', title: hire.ogTitle, description: hire.twitterDescription, images: ['/og-image.png?v=2'] },
 };
 
 type Row = [IconName, string, string];

@@ -24,9 +24,9 @@ export const metadata: Metadata = {
   alternates: alternates('/'),
   openGraph: {
     type: 'profile', firstName: 'Anurag', lastName: 'Nepal', url: '/', siteName: 'Anurag Nepal', locale: 'en_US', title, description: `${short} See my work and start a project.`,
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Anurag Nepal, freelance Java and Spring Boot developer' }],
+    images: [{ url: '/og-image.png?v=2', width: 1200, height: 630, alt: 'Anurag Nepal, freelance Java and Spring Boot developer' }],
   },
-  twitter: { card: 'summary_large_image', creator: '@anuragnepal2062', title, description: short, images: ['/og-image.png'] },
+  twitter: { card: 'summary_large_image', creator: '@anuragnepal2062', title, description: short, images: ['/og-image.png?v=2'] },
 };
 
 /* Same order and icons as the dock on the laptop screen. Every service: name, then three things you get. */

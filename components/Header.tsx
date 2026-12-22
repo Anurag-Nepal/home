@@ -42,7 +42,7 @@ export default function Header({ page }: { page?: 'blog' | 'hire' }) {
   return (
     <header className="site-header" data-flag={flag} data-open={open || undefined}>
       <nav className="wrap" aria-label="Primary">
-        <a className="brand" href={page ? '/' : '#top'}><img src="/favicon.svg" width={36} height={36} alt="" />Anurag Nepal</a>
+        <a className="brand" href={page ? '/' : '#top'}><img src="/favicon.svg?v=2" width={36} height={36} alt="" />Anurag Nepal</a>
         <button className="menu-button" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
           <Icon name={open ? 'close' : 'menu'} />
         </button>
