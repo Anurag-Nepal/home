@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Code from '@/components/Code';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
-import Icon from '@/components/Icon';
 import Toc from '@/components/Toc';
 import { article, posts } from '@/lib/blog';
 import { alternates } from '@/lib/seo';
@@ -56,11 +55,11 @@ export default async function Article({ params }: Props) {
                 </ol>
               </nav>
               <h1>{post.title}</h1>
-              <p className="lede">{post.lede}</p>
+              <p className="lead">{post.lede}</p>
               <ul className="post-meta">
-                <li><Icon name="person" />Anurag Nepal</li>
-                <li><Icon name="calendar" /><time dateTime={post.date}>{post.dateText}</time></li>
-                <li><Icon name="clock" />{post.minutes} min read</li>
+                <li>Anurag Nepal</li>
+                <li><time dateTime={post.date}>{post.dateText}</time></li>
+                <li>{post.minutes} min read</li>
               </ul>
             </div>
             <img className="art" src={`/art/${post.art}.webp`} width={1600} height={1143} alt={post.alt} />
@@ -76,8 +75,8 @@ export default async function Article({ params }: Props) {
         <aside className="post-cta" data-flag="night">
           <div className="wrap">
             <h2>{post.cta[0]}</h2>
-            <p>{post.cta[1]}</p>
-            <a className="btn btn-primary" href="/#contact">Start a project <Icon name="right" /></a>
+            <p className="lead">{post.cta[1]}</p>
+            <a className="btn btn-primary" href="/#contact">Hire me</a>
           </div>
         </aside>
         <section className="wrap post-more" aria-labelledby="more">
@@ -88,7 +87,7 @@ export default async function Article({ params }: Props) {
                 <a href={`/blog/${p.slug}/`}>
                   <img src={`/keys/${p.logo}-slate.webp`} width={320} height={320} alt="" loading="lazy" decoding="async" />
                   <h3>{p.short}</h3>
-                  <p className="meta"><Icon name="clock" /> {p.minutes} min read</p>
+                  <p className="meta">{p.tag}, {p.minutes} min read</p>
                 </a>
               </li>
             ))}

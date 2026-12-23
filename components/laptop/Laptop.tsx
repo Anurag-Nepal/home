@@ -4,10 +4,10 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { OPEN, ease, mix, span, story } from '@/lib/story';
-import { TONES } from '@/lib/theme';
+import { AI, OPEN, ease, mix, span, story, toneAt } from '@/lib/story';
+import { CLAY, PAPER, TONES } from '@/lib/theme';
 import { draft } from '@/lib/draft';
-import { H, SCALE, W, drawScreen, toneAt, keyAt, settled } from './screen';
+import { H, SCALE, W, drawScreen, keyAt, settled } from './screen';
 
 const WIDTH = 3.3, DEPTH = 2.28, BASE = 0.1, LID = 0.05;
 const RAD = Math.PI / 180;
@@ -173,7 +173,7 @@ function hingeLight() {
 }
 
 /** Lid angle in degrees: ajar in the hero, fully open one section later. */
-const lidAngle = (p: number) => mix(13, 109, ease(span(p, 0.04, OPEN - 0.3)));
+const lidAngle = (p: number) => mix(26, 109, ease(span(p, 0.04, OPEN - 0.3)));
 
 export function Laptop({ still }: { still: boolean }) {
   const lid = useRef<THREE.Group>(null);
@@ -250,11 +250,11 @@ export function Laptop({ still }: { still: boolean }) {
       if (!live) return;
       const c = mark.canvas.getContext('2d')!;
       c.clearRect(0, 0, 320, 320);
-      c.fillStyle = '#a9603f';
+      c.fillStyle = CLAY;
       c.beginPath();
       c.roundRect(8, 8, 304, 304, 48);
       c.fill();
-      c.fillStyle = '#ece7dd';
+      c.fillStyle = PAPER;
       c.textAlign = 'center';
       c.textBaseline = 'middle';
       c.font = `600 200px ${nepali}`;
@@ -285,16 +285,21 @@ export function Laptop({ still }: { still: boolean }) {
       paint.current();
     }
 
-    // The metal and the sun take on the color of the page.
+    // The metal and the sun take on the color of the sky.
     const [i, j, t] = toneAt(p);
-    g.metal.color.set('#a4a7ad').lerp(g.a.set(TONES[i].page).lerp(g.b.set(TONES[j].page), t), 0.22);
+    g.metal.color.set('#a4a7ad').lerp(g.a.set(TONES[i].low).lerp(g.b.set(TONES[j].low), t), 0.2);
 
     g.a.set(TONES[i].light).lerp(g.b.set(TONES[j].light), t);
-    if (sun.current) sun.current.color.copy(g.a);
-    const wide = span(open, 13, 90);
+    if (sun.current) {
+      // It rises on the left and sets on the right.
+      sun.current.color.copy(g.a);
+      sun.current.position.x = mix(-5, 5, span(p, OPEN, AI));
+      sun.current.intensity = mix(TONES[i].dark ? 0.5 : 0.95, TONES[j].dark ? 0.5 : 0.95, t);
+    }
+    const wide = span(open, 26, 90);
     if (spill.current) {
       spill.current.color.copy(g.a);
-      spill.current.opacity = mix(0.4, 0.1, wide) * Math.min(1, open / 8);
+      spill.current.opacity = mix(0.55, 0.1, wide) * Math.min(1, open / 8);
     }
   });
 

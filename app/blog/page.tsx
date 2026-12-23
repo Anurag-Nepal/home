@@ -25,14 +25,14 @@ export default function Blog() {
         <div className="wrap">
           <header className="head">
             <h1>Notes from the backend</h1>
-            <p>Practical guides on Spring Boot, Java, security and AI, written from real projects</p>
+            <p className="lead">Practical guides on Spring Boot, Java, security and AI, written from real projects</p>
           </header>
           {posts.map((p) => (
             <article className="project" key={p.slug}>
               <div>
                 <h2><a href={`/blog/${p.slug}/`}>{p.title}</a></h2>
                 <PostMeta post={p} />
-                <a className="link" href={`/blog/${p.slug}/`} aria-label={`Read ${p.title}`}>Read article <Icon name="right" /></a>
+                <a className="link" href={`/blog/${p.slug}/`} aria-label={`Read ${p.title}`}>Read the guide <Icon name="right" /></a>
               </div>
               <img className="art" src={`/art/${p.art}.webp`} width={1600} height={1143} alt={p.alt} />
             </article>
@@ -47,9 +47,9 @@ export default function Blog() {
 function PostMeta({ post }: { post: (typeof posts)[number] }) {
   return (
     <ul className="post-meta">
-      <li><Icon name="folder" />{post.tag}</li>
-      <li><Icon name="calendar" /><time dateTime={post.date}>{post.dateText}</time></li>
-      <li><Icon name="clock" />{post.minutes} min read</li>
+      <li>{post.tag}</li>
+      <li><time dateTime={post.date}>{post.dateText}</time></li>
+      <li>{post.minutes} min read</li>
     </ul>
   );
 }

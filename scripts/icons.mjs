@@ -12,7 +12,7 @@ const UI = {
   terminal: 'terminal-window', file: 'file-code', lock: 'lock-key', folder: 'folder-simple', calendar: 'calendar-check', receipt: 'receipt',
   docs: 'book-open-text', data: 'database', test: 'check-square-offset', shield: 'shield-check', split: 'arrows-split', fast: 'lightning',
   list: 'list-bullets', server: 'hard-drives', recover: 'clock-counter-clockwise', gauge: 'gauge', fuse: 'plugs', recipe: 'fork-knife',
-  moon: 'moon', wifi: 'wifi-high', battery: 'battery-high', search: 'magnifying-glass',
+  moon: 'moon', wifi: 'wifi-high', battery: 'battery-high', search: 'magnifying-glass', warning: 'warning-circle',
 };
 
 const paths = (svg) => [...svg.matchAll(/<path[^>]*\sd="([^"]+)"/g)].map((m) => m[1]).join(' ');

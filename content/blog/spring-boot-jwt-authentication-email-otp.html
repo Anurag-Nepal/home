@@ -104,8 +104,8 @@ public class OtpService {
 
     public boolean isValid(User user, String otp) {
         return user.getOtpHash() != null
-      &amp;&amp; user.getOtpExpiresAt().isAfter(Instant.now())
-      &amp;&amp; passwordEncoder.matches(otp, user.getOtpHash());
+                &amp;&amp; user.getOtpExpiresAt().isAfter(Instant.now())
+                &amp;&amp; passwordEncoder.matches(otp, user.getOtpHash());
     }
 }</code></pre>
 
@@ -118,7 +118,7 @@ public class JwtService {
     private final long expirationMs;
 
     public JwtService(@Value("${app.jwt.secret}") String secret,
-            @Value("${app.jwt.expiration-ms}") long expirationMs) {
+                      @Value("${app.jwt.expiration-ms}") long expirationMs) {
         this.key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret));
         this.expirationMs = expirationMs;
     }
@@ -126,21 +126,21 @@ public class JwtService {
     public String generateToken(String email) {
         Date now = new Date();
         return Jwts.builder()
-      .subject(email)
-      .issuedAt(now)
-      .expiration(new Date(now.getTime() + expirationMs))
-      .signWith(key)
-      .compact();
+                .subject(email)
+                .issuedAt(now)
+                .expiration(new Date(now.getTime() + expirationMs))
+                .signWith(key)
+                .compact();
     }
 
     /** Returns the email inside a valid token, or throws JwtException. */
     public String extractEmail(String token) {
         return Jwts.parser()
-      .verifyWith(key)
-      .build()
-      .parseSignedClaims(token)
-      .getPayload()
-      .getSubject();
+                .verifyWith(key)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .getSubject();
     }
 }</code></pre>
 <p><code>parseSignedClaims</code> checks the signature and the expiry for you. A tampered or expired token throws a <code>JwtException</code>, which the filter below treats as "not logged in".</p>
@@ -160,24 +160,24 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
-                          HttpServletResponse response,
-                          FilterChain chain) throws ServletException, IOException {
+                                    HttpServletResponse response,
+                                    FilterChain chain) throws ServletException, IOException {
         String header = request.getHeader(HttpHeaders.AUTHORIZATION);
         if (header == null || !header.startsWith("Bearer ")) {
-  chain.doFilter(request, response);
-  return;
+            chain.doFilter(request, response);
+            return;
         }
 
         try {
-  String email = jwtService.extractEmail(header.substring(7));
-  if (SecurityContextHolder.getContext().getAuthentication() == null) {
-      UserDetails user = userDetailsService.loadUserByUsername(email);
-      var auth = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
-      auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-      SecurityContextHolder.getContext().setAuthentication(auth);
-  }
+            String email = jwtService.extractEmail(header.substring(7));
+            if (SecurityContextHolder.getContext().getAuthentication() == null) {
+                UserDetails user = userDetailsService.loadUserByUsername(email);
+                var auth = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
+                auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                SecurityContextHolder.getContext().setAuthentication(auth);
+            }
         } catch (JwtException | UsernameNotFoundException e) {
-  // Invalid token: continue as an anonymous request
+            // Invalid token: continue as an anonymous request
         }
 
         chain.doFilter(request, response);
@@ -193,27 +193,27 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, JwtAuthFilter jwtAuthFilter) throws Exception {
         return http
-      .csrf(csrf -&gt; csrf.disable())
-      .sessionManagement(s -&gt; s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-      .authorizeHttpRequests(auth -&gt; auth
-              .requestMatchers("/api/auth/**").permitAll()
-              .anyRequest().authenticated())
-      .exceptionHandling(e -&gt; e.authenticationEntryPoint(
-              new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
-      .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
-      .build();
+                .csrf(csrf -&gt; csrf.disable())
+                .sessionManagement(s -&gt; s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth -&gt; auth
+                        .requestMatchers("/api/auth/**").permitAll()
+                        .anyRequest().authenticated())
+                .exceptionHandling(e -&gt; e.authenticationEntryPoint(
+                        new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
+                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
+                .build();
     }
 
     @Bean
     UserDetailsService userDetailsService(UserRepository users) {
         return email -&gt; users.findByEmail(email)
-      .map(u -&gt; org.springframework.security.core.userdetails.User
-              .withUsername(u.getEmail())
-              .password(u.getPassword())
-              .disabled(!u.isEnabled())
-              .roles("USER")
-              .build())
-      .orElseThrow(() -&gt; new UsernameNotFoundException(email));
+                .map(u -&gt; org.springframework.security.core.userdetails.User
+                        .withUsername(u.getEmail())
+                        .password(u.getPassword())
+                        .disabled(!u.isEnabled())
+                        .roles("USER")
+                        .build())
+                .orElseThrow(() -&gt; new UsernameNotFoundException(email));
     }
 
     @Bean
@@ -244,7 +244,7 @@ public class AuthService {
     @Transactional
     public void register(String email, String password) {
         if (users.findByEmail(email).isPresent()) {
-  throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already registered");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already registered");
         }
         User user = new User();
         user.setEmail(email);
@@ -256,8 +256,8 @@ public class AuthService {
     @Transactional
     public void verify(String email, String otp) {
         User user = users.findByEmail(email)
-      .filter(u -&gt; otpService.isValid(u, otp))
-      .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid or expired code"));
+                .filter(u -&gt; otpService.isValid(u, otp))
+                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid or expired code"));
         user.setEnabled(true);
         user.setOtpHash(null);
         user.setOtpExpiresAt(null);

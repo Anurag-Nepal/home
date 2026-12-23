@@ -27,11 +27,11 @@ docker exec -it ollama ollama run llama3.2 "Say hello in one sentence"</code></p
 <pre><code class="language-xml">&lt;dependencyManagement&gt;
     &lt;dependencies&gt;
         &lt;dependency&gt;
-  &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt;
-  &lt;artifactId&gt;spring-ai-bom&lt;/artifactId&gt;
-  &lt;version&gt;1.0.0&lt;/version&gt;
-  &lt;type&gt;pom&lt;/type&gt;
-  &lt;scope&gt;import&lt;/scope&gt;
+            &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-ai-bom&lt;/artifactId&gt;
+            &lt;version&gt;1.0.0&lt;/version&gt;
+            &lt;type&gt;pom&lt;/type&gt;
+            &lt;scope&gt;import&lt;/scope&gt;
         &lt;/dependency&gt;
     &lt;/dependencies&gt;
 &lt;/dependencyManagement&gt;
@@ -57,8 +57,8 @@ docker exec -it ollama ollama run llama3.2 "Say hello in one sentence"</code></p
         pull-model-strategy: when_missing   # download the model on startup if needed
       chat:
         options:
-model: llama3.2
-temperature: 0.7</code></pre>
+          model: llama3.2
+          temperature: 0.7</code></pre>
 <p>A lower temperature gives more consistent answers. For structured output like the recipe below, values between 0.2 and 0.7 work well.</p>
 
 <h2 id="chatclient">Call the model with ChatClient</h2>
@@ -70,19 +70,19 @@ public class RecipeService {
 
     public RecipeService(ChatClient.Builder builder) {
         this.chatClient = builder
-      .defaultSystem("""
-              You are a helpful chef. Suggest recipes that only use the
-              ingredients given plus common pantry staples like salt, oil and water.
-              """)
-      .build();
+                .defaultSystem("""
+                        You are a helpful chef. Suggest recipes that only use the
+                        ingredients given plus common pantry staples like salt, oil and water.
+                        """)
+                .build();
     }
 
     public String suggest(List&lt;String&gt; ingredients) {
         return chatClient.prompt()
-      .user(u -&gt; u.text("Suggest one recipe using: {ingredients}")
-              .param("ingredients", String.join(", ", ingredients)))
-      .call()
-      .content();
+                .user(u -&gt; u.text("Suggest one recipe using: {ingredients}")
+                        .param("ingredients", String.join(", ", ingredients)))
+                .call()
+                .content();
     }
 }</code></pre>
 <p>Using a template parameter instead of string concatenation keeps prompts readable and makes it clear which part of the prompt came from the user.</p>
@@ -97,10 +97,10 @@ public class RecipeService {
 
 public Recipe generate(List&lt;String&gt; ingredients) {
     return chatClient.prompt()
-  .user(u -&gt; u.text("Create one recipe using: {ingredients}")
-          .param("ingredients", String.join(", ", ingredients)))
-  .call()
-  .entity(Recipe.class);
+            .user(u -&gt; u.text("Create one recipe using: {ingredients}")
+                    .param("ingredients", String.join(", ", ingredients)))
+            .call()
+            .entity(Recipe.class);
 }</code></pre>
 <p>Smaller local models occasionally return invalid JSON. Catch the exception and retry once, or fall back to a friendly error, rather than letting a 500 reach your users.</p>
 

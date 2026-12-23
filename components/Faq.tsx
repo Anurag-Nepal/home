@@ -1,10 +1,6 @@
 'use client';
 
 import { useState, type KeyboardEvent } from 'react';
-import type { IconName } from '@/lib/icons';
-import Icon from './Icon';
-
-const TOPICS: Record<string, IconName> = { Pricing: 'card', Process: 'path', 'Working together': 'users', Tech: 'code', 'Before you hire': 'talk' };
 
 type Group = { title: string; items: { q: string; a: string }[] };
 
@@ -13,7 +9,7 @@ export default function Faq({ groups: faq }: { groups: Group[] }) {
   const [active, setActive] = useState(0);
 
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
-    const next = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: faq.length - 1 }[e.key];
+    const next = { ArrowRight: active + 1, ArrowDown: active + 1, ArrowLeft: active - 1, ArrowUp: active - 1, Home: 0, End: faq.length - 1 }[e.key];
     if (next === undefined) return;
     e.preventDefault();
     const i = (next + faq.length) % faq.length;
@@ -29,7 +25,7 @@ export default function Faq({ groups: faq }: { groups: Group[] }) {
             key={g.title} id={`faq-tab-${i}`} type="button" role="tab" aria-selected={i === active} aria-controls={`faq-panel-${i}`}
             tabIndex={i === active ? 0 : -1} onClick={() => setActive(i)}
           >
-            <Icon name={TOPICS[g.title]} />{g.title}
+            {g.title}
           </button>
         ))}
       </div>

@@ -9,6 +9,7 @@ export const HERO = 0, OPEN = 1, API = 2, AUTH = 3, EVENTS = 4, AI = 5, CONTACT 
 export const story = { p: 0 };
 
 let sections: HTMLElement[] = [];
+let copies: HTMLElement[] = [];
 let stops: number[] = [];
 
 export const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -20,9 +21,12 @@ export function measure() {
   const vh = window.innerHeight;
   const max = document.documentElement.scrollHeight - vh;
   sections = Array.from(document.querySelectorAll<HTMLElement>('[data-scene]'));
-  stops = sections.map((el) => {
-    const r = el.getBoundingClientRect();
-    return Math.min(max, Math.max(0, r.top + window.scrollY + r.height / 2 - vh / 2));
+  copies = sections.map((el) => el.querySelector<HTMLElement>('.copy')!);
+  stops = sections.map((el, i) => {
+    const r = el.getBoundingClientRect(), extra = r.height - vh;
+    // The contact form can be taller than the screen. It has arrived when its top has.
+    const at = i === sections.length - 1 && extra > 0 ? 0 : extra / 2;
+    return Math.min(max, Math.max(0, r.top + window.scrollY + at));
   });
 }
 
@@ -33,14 +37,29 @@ export function scrollToP(y: number) {
   return Math.max(0, stops.length - 1);
 }
 
-/** Text is solid while its section is centred and gone before it meets the laptop. */
-export function fadeText(p: number) {
+/** Blend between two hours of the day: holds around each section, moves in between. */
+export function toneAt(p: number): [number, number, number] {
+  const i = Math.min(CONTACT - 1, Math.max(HERO, Math.floor(p)));
+  return [i, i + 1, ease(span(p - i, 0.32, 0.68))];
+}
+
+/** Wide screens: text sits beside the laptop and is gone before the laptop changes sides. */
+export function fadeText() {
+  const vh = window.innerHeight;
   sections.forEach((el, i) => {
-    const o = 1 - span(Math.abs(p - i), 0.28, 0.5);
-    el.style.setProperty('--show', o.toFixed(3));
+    const r = el.getBoundingClientRect();
+    const away = Math.max(0, Math.abs(r.top + r.height / 2 - vh / 2) - Math.max(0, r.height - vh) / 2) / vh;
+    copies[i].style.setProperty('--show', (1 - span(away, 0.24, 0.42)).toFixed(3));
+  });
+}
+
+/** Phones: text scrolls under the laptop. It is cut along the line where the laptop ends, so the two never overlap. */
+export function cutText(line: number) {
+  copies.forEach((el, i) => {
+    if (i < CONTACT) el.style.setProperty('--cut', `${Math.max(0, line + 28 - el.getBoundingClientRect().top).toFixed(0)}px`);
   });
 }
 
 export function clearText() {
-  sections.forEach((el) => el.style.removeProperty('--show'));
+  copies.forEach((el) => { el.style.removeProperty('--show'); el.style.removeProperty('--cut'); });
 }

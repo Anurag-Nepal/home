@@ -1,5 +1,5 @@
-import { AI, API, AUTH, CONTACT, EVENTS, HERO, OPEN, ease, mix, span } from '@/lib/story';
-import { CLAY, SLATE, TONES, type Tone } from '@/lib/theme';
+import { AI, API, AUTH, CONTACT, EVENTS, OPEN, ease, mix, span, toneAt } from '@/lib/story';
+import { CLAY, CLAY_LIGHT, CLAY_SIDE, INK, NIGHT, TONES, type Tone } from '@/lib/theme';
 import { ICONS, type IconName } from '@/lib/icons';
 import { draft } from '@/lib/draft';
 
@@ -15,8 +15,8 @@ export const SCALE = 0.85;
 type Ctx = CanvasRenderingContext2D;
 export type Fonts = { ui: string; mono: string; nepali: string };
 
-const INK = SLATE, MUTED = '#66737d', LINE = '#d6d1c7', PAPER = '#ece8e0', CARD = '#f5f2ec', FAINT = '#9a9d9c';
-const ACCENT = CLAY, CLAY_TINT = '#d3a18a', SLATE_TINT = '#94a7b5', STONE_TINT = '#dfdad0';
+const MUTED = '#566470', LINE = '#ddd2c0', PAPER = '#f1eade', CARD = '#fcf8f1', FAINT = '#6d7882';
+const ACCENT = CLAY, CLAY_TINT = CLAY_LIGHT, SLATE_TINT = '#93b6c9', STONE_TINT = '#e6dfd1';
 
 /* ---------- Drawing helpers ---------- */
 
@@ -66,11 +66,11 @@ function frame(c: Ctx, f: Fonts, x: number, y: number, w: number, h: number, tit
   c.shadowColor = 'rgba(12,16,28,0.38)';
   c.shadowBlur = 60;
   c.shadowOffsetY = 26;
-  box(c, x, y, w, h, 20, dark ? '#1d2731' : PAPER);
+  box(c, x, y, w, h, 20, dark ? '#14222e' : PAPER);
   c.restore();
-  for (let i = 0; i < 3; i++) { c.fillStyle = dark ? '#42515d' : '#cbc5ba'; c.beginPath(); c.arc(x + 34 + i * 28, y + 33, 8.5, 0, 7); c.fill(); }
-  text(c, title, x + w / 2, y + 43, `500 28px ${f.ui}`, dark ? '#8c9aa5' : MUTED, 'center');
-  c.fillStyle = dark ? '#2e3b46' : LINE;
+  for (let i = 0; i < 3; i++) { c.fillStyle = dark ? '#3c5061' : '#d3c8b6'; c.beginPath(); c.arc(x + 34 + i * 28, y + 33, 8.5, 0, 7); c.fill(); }
+  text(c, title, x + w / 2, y + 43, `500 28px ${f.ui}`, dark ? '#9aabb7' : MUTED, 'center');
+  c.fillStyle = dark ? '#263746' : LINE;
   c.fillRect(x, y + 66, w, 2);
 }
 
@@ -126,20 +126,15 @@ function wall(tone: Tone) {
   c.fillRect(0, 470, W, 290);
   hill(c, blend(tone.near, tone.far, 0.35), 690, 0.4, 1);
   hill(c, tone.near, 750, 2.6, 0.2);
-  hill(c, blend(tone.near, SLATE, 0.4), 820, 4.4, 2);
+  hill(c, blend(tone.near, NIGHT, 0.4), 820, 4.4, 2);
   walls.set(tone, canvas);
   return canvas;
-}
-/** Blend between two tones: holds around each section, moves in between. */
-export function toneAt(p: number): [number, number, number] {
-  const i = Math.min(CONTACT - 1, Math.max(HERO, Math.floor(p)));
-  return [i, i + 1, ease(span(p - i, 0.38, 0.62))];
 }
 function wallpaper(c: Ctx, f: Fonts, p: number, app: number) {
   const [i, j, t] = toneAt(p);
   c.drawImage(wall(TONES[i]), 0, 0, W, H);
   if (t > 0 && TONES[i] !== TONES[j]) { c.globalAlpha = t; c.drawImage(wall(TONES[j]), 0, 0, W, H); c.globalAlpha = 1; }
-  c.fillStyle = 'rgba(24,33,41,0.34)';
+  c.fillStyle = 'rgba(15,27,37,0.42)';
   c.fillRect(0, 0, W, 48);
   box(c, 24, 8, 32, 32, 8, ACCENT);
   text(c, 'अ', 40, 32, `600 22px ${f.nepali}`, '#fff', 'center');
@@ -154,13 +149,13 @@ function wallpaper(c: Ctx, f: Fonts, p: number, app: number) {
 function dock(c: Ctx, app: number) {
   const size = 72, gap = 16, pad = 14, w = APPS.length * size + (APPS.length - 1) * gap + pad * 2;
   const x = (W - w) / 2, y = H - 112;
-  box(c, x, y, w, size + pad * 2, 26, 'rgba(236,232,224,0.5)');
+  box(c, x, y, w, size + pad * 2, 26, 'rgba(244,238,227,0.5)');
   APPS.forEach((a, i) => {
     const ix = x + pad + i * (size + gap), on = i === app;
     // Keycaps, like the ones on the page: a side and a slightly smaller top. The open app is pressed.
     const down = on ? 5 : 0;
-    box(c, ix, y + pad + down, size, size - down, 16, on ? '#7f452b' : '#18212a');
-    box(c, ix + 4, y + pad + down, size - 8, size - 10, 14, on ? ACCENT : '#374653');
+    box(c, ix, y + pad + down, size, size - down, 16, on ? CLAY_SIDE : '#0f1b25');
+    box(c, ix + 4, y + pad + down, size - 8, size - 10, 14, on ? ACCENT : '#334858');
     icon(c, a.icon, ix + 17, y + pad + down + 12, 38, on ? '#fff' : STONE_TINT);
   });
 }
@@ -193,8 +188,8 @@ function terminal(c: Ctx, f: Fonts, p: number) {
   c.letterSpacing = '0px';
   LOG.forEach((line, i) => {
     c.globalAlpha = Math.max(0, Math.min(1, shown - 1.5 - i));
-    tick(c, x + 72, y + 512 + i * 54, 15, i === 2 ? ACCENT : '#4b5c69');
-    text(c, line, x + 108, y + 524 + i * 54, font, i === 2 ? CARD : '#a3b0b9');
+    tick(c, x + 72, y + 512 + i * 54, 15, i === 2 ? ACCENT : '#4b6374');
+    text(c, line, x + 108, y + 524 + i * 54, font, i === 2 ? CARD : '#a9b9c4');
   });
   c.globalAlpha = 1;
 }
@@ -229,7 +224,7 @@ function codeLine(c: Ctx, line: string, x: number, y: number) {
   const put = (s: string, at: number, color: string) => { c.fillStyle = color; c.fillText(s, x + at * cw, y); };
   for (const m of line.matchAll(TOKEN)) {
     put(line.slice(last, m.index), last, STONE_TINT);
-    put(m[0], m.index, m[1] || m[3] ? CLAY_TINT : m[2] ? '#b9c5cd' : SLATE_TINT);
+    put(m[0], m.index, m[1] || m[3] ? CLAY_TINT : m[2] ? '#c3d2a8' : SLATE_TINT);
     last = m.index + m[0].length;
   }
   put(line.slice(last), last, STONE_TINT);
@@ -239,20 +234,20 @@ function editor(c: Ctx, f: Fonts, p: number) {
   const x = 70, y = 66, w = 1300, h = 704, side = 330;
   frame(c, f, x, y, w, h, 'BookingController.java', true);
   c.save();
-  c.beginPath(); c.roundRect(x, y + 68, side, h - 68, [0, 0, 0, 20]); c.fillStyle = '#18212a'; c.fill();
+  c.beginPath(); c.roundRect(x, y + 68, side, h - 68, [0, 0, 0, 20]); c.fillStyle = '#0f1b25'; c.fill();
   ['Controller', 'Request', 'Service', 'Repository'].forEach((name, i) => {
-    const ty = y + 130 + i * 58, tone = i === 0 ? CARD : '#8494a0';
-    if (i === 0) box(c, x + 14, ty - 38, side - 28, 54, 10, '#2e3b46');
+    const ty = y + 130 + i * 58, tone = i === 0 ? CARD : '#91a3b0';
+    if (i === 0) box(c, x + 14, ty - 38, side - 28, 54, 10, '#263746');
     icon(c, 'file', x + 26, ty - 27, 32, i === 0 ? CLAY_TINT : tone);
     text(c, `Booking${name}`, x + 68, ty, `500 28px ${f.ui}`, tone);
   });
   c.restore();
-  box(c, x + side, y + 80 + Math.min(CODE.length - 1, SOURCE.slice(0, codeTyped(p)).split('\n').length - 1) * 42, w - side, 48, 0, '#24303b');
+  box(c, x + side, y + 80 + Math.min(CODE.length - 1, SOURCE.slice(0, codeTyped(p)).split('\n').length - 1) * 42, w - side, 48, 0, '#1c2d3b');
   const left0 = x + side + 78;
   let left = codeTyped(p), cx = left0, cy = y + 116;
   CODE.forEach((line, i) => {
     const ly = y + 116 + i * 42;
-    text(c, String(i + 1), x + side + 50, ly, `500 27px ${f.mono}`, '#566571', 'right');
+    text(c, String(i + 1), x + side + 50, ly, `500 27px ${f.mono}`, '#6d8291', 'right');
     if (left < 0) return;
     c.font = `500 32px ${f.mono}`;
     cx = codeLine(c, line.slice(0, left), left0, ly);
@@ -265,9 +260,9 @@ function editor(c: Ctx, f: Fonts, p: number) {
   if (up <= 0) return;
   c.globalAlpha = up;
   const py = y + h - 128 + (1 - up) * 24;
-  c.fillStyle = '#2e3b46';
+  c.fillStyle = '#263746';
   c.fillRect(x + side, py, w - side, 2);
-  text(c, 'POST /api/bookings', x + side + 40, py + 50, `500 30px ${f.mono}`, '#a3b0b9');
+  text(c, 'POST /api/bookings', x + side + 40, py + 50, `500 30px ${f.mono}`, '#a9b9c4');
   text(c, '201 Created', x + w - 40, py + 50, `500 30px ${f.mono}`, CLAY_TINT, 'right');
   text(c, '{ "id": 42, "status": "confirmed" }', x + side + 40, py + 98, `500 30px ${f.mono}`, CARD);
   c.globalAlpha = 1;
@@ -285,11 +280,11 @@ function signIn(c: Ctx, f: Fonts, p: number) {
   const bw = 88, gap = 14, x0 = cx - (bw * 6 + gap * 5) / 2;
   for (let i = 0; i < 6; i++) {
     const bx = x0 + i * (bw + gap), active = n > i && n < i + 1;
-    box(c, bx, y + 306, bw, 112, 14, CARD, ok > 0.5 ? ACCENT : active ? INK : '#c9c3b8', active || ok > 0.5 ? 4 : 2);
+    box(c, bx, y + 306, bw, 112, 14, CARD, ok > 0.5 ? ACCENT : active ? INK : '#cdc2b0', active || ok > 0.5 ? 4 : 2);
     if (n - i > 0.35) text(c, '482913'[i], bx + bw / 2, y + 382, `600 56px ${f.ui}`, INK, 'center');
   }
-  box(c, x0, y + 474, bw * 6 + gap * 5, 88, 14, ok > 0.5 || n >= 6 ? INK : '#d9d4ca');
-  text(c, ok > 0.5 ? 'Signed in' : 'Verify', cx, y + 530, `600 36px ${f.ui}`, n >= 6 ? '#fff' : '#858a8b', 'center');
+  box(c, x0, y + 474, bw * 6 + gap * 5, 88, 14, ok > 0.5 || n >= 6 ? INK : '#e0d7c7');
+  text(c, ok > 0.5 ? 'Signed in' : 'Verify', cx, y + 530, `600 36px ${f.ui}`, n >= 6 ? '#fff' : '#626c74', 'center');
 
   // Booking on the right, slate, with the total and its payment
   const px = x + split, pw = w - split;
@@ -303,8 +298,8 @@ function signIn(c: Ctx, f: Fonts, p: number) {
     text(c, v, px + 98 + i * 226, y + 388, `500 32px ${f.ui}`, STONE_TINT);
   });
   text(c, '$240', px + 48, y + 508, `600 84px ${f.ui}`, CARD);
-  box(c, px + 48, y + 560, pw - 96, 84, 14, paid > 0 ? blend('#42525f', ACCENT, paid) : '#42525f');
-  if (paid > 0.5) tick(c, px + pw / 2 - 62, y + 602, 21, '#7f452b', 1);
+  box(c, px + 48, y + 560, pw - 96, 84, 14, paid > 0 ? blend('#3a5163', ACCENT, paid) : '#3a5163');
+  if (paid > 0.5) tick(c, px + pw / 2 - 62, y + 602, 21, CLAY_SIDE, 1);
   else icon(c, 'card', px + pw / 2 - 66, y + 580, 44, CARD);
   text(c, paid > 0.5 ? 'Paid' : 'Pay', px + pw / 2 + (paid > 0.5 ? 14 : 24), y + 614, `600 36px ${f.ui}`, '#fff', 'center');
 }
@@ -324,12 +319,12 @@ function events(c: Ctx, f: Fonts, p: number) {
   // The broker in the middle
   const kx = x + 480, ks = 136, ky = ey + eh / 2 - ks / 2, sent = span(p, EVENTS - 0.38, EVENTS - 0.28);
   c.lineCap = 'round';
-  for (const [end, color, width] of [[1, '#c9c3b8', 3], [sent, ACCENT, 5]] as const) {
+  for (const [end, color, width] of [[1, '#cdc2b0', 3], [sent, ACCENT, 5]] as const) {
     if (end <= 0) continue;
     c.strokeStyle = color; c.lineWidth = width;
     c.beginPath(); c.moveTo(ex + ew, ey + eh / 2); c.lineTo(mix(ex + ew, kx, end), ey + eh / 2); c.stroke();
   }
-  box(c, kx, ky + 8, ks, ks, 28, sent >= 1 ? '#7f452b' : '#18212a');
+  box(c, kx, ky + 8, ks, ks, 28, sent >= 1 ? CLAY_SIDE : '#0f1b25');
   box(c, kx + 5, ky, ks - 10, ks - 6, 25, sent >= 1 ? ACCENT : INK);
   icon(c, 'kafka', kx + 34, ky + 31, 68, '#fff');
   ([['mail', 'Email', 'Receipt sent'], ['calendar', 'Calendar', 'Dates blocked'], ['receipt', 'Billing', 'Invoice created']] as [IconName, string, string][]).forEach(([glyph, name, result], i) => {
@@ -340,7 +335,7 @@ function events(c: Ctx, f: Fonts, p: number) {
       const u = 1 - k, a = 3 * u * u * k, b = 3 * u * k * k, e = k * k * k;
       return [u * u * u * sx + (a + b) * mid + e * rx, (u * u * u + a) * sy + (b + e) * my] as const;
     };
-    for (const [end, color, width] of [[1, '#c9c3b8', 3], [t, ACCENT, 5]] as const) {
+    for (const [end, color, width] of [[1, '#cdc2b0', 3], [t, ACCENT, 5]] as const) {
       if (end <= 0) continue;
       c.strokeStyle = color; c.lineWidth = width; c.lineCap = 'round';
       c.beginPath();
@@ -349,7 +344,7 @@ function events(c: Ctx, f: Fonts, p: number) {
     }
     if (t > 0 && t < 1) { const [dx, dy] = at(t); c.fillStyle = ACCENT; c.beginPath(); c.arc(dx, dy, 12, 0, 7); c.fill(); }
     box(c, rx, ry, rw, rh, 16, CARD, LINE);
-    box(c, rx + 24, ry + 35, 76, 76, 16, done > 0.5 ? INK : '#d9d4ca');
+    box(c, rx + 24, ry + 35, 76, 76, 16, done > 0.5 ? INK : '#e0d7c7');
     icon(c, glyph, rx + 40, ry + 51, 44, done > 0.5 ? CARD : MUTED);
     text(c, name, rx + 124, ry + 64, `600 36px ${f.ui}`, INK);
     text(c, done > 0.5 ? result : 'Waiting', rx + 124, ry + 108, `400 31px ${f.ui}`, MUTED);
@@ -377,10 +372,10 @@ function assistant(c: Ctx, f: Fonts, p: number) {
     const gx = x + 134, gy = y + 480, step = 86;
     WEEK.forEach(([day, n], i) => {
       const bar = n * 42 * ease(span(grow, i * 0.08, 0.5 + i * 0.08)), busy = n === 4;
-      box(c, gx + i * step, gy - bar, 58, bar, [8, 8, 0, 0], busy ? ACCENT : '#a9b3ba');
+      box(c, gx + i * step, gy - bar, 58, bar, [8, 8, 0, 0], busy ? ACCENT : '#a7b9c4');
       text(c, day, gx + i * step + 29, gy + 40, `500 28px ${f.ui}`, busy ? INK : MUTED, 'center');
     });
-    c.fillStyle = '#c9c3b8';
+    c.fillStyle = '#cdc2b0';
     c.fillRect(gx - 8, gy, step * 7 - 12, 2);
   }
   if (chip > 0) {
@@ -392,7 +387,7 @@ function assistant(c: Ctx, f: Fonts, p: number) {
     text(c, 'reminders ready', bx + 28, by + 116, `500 31px ${f.ui}`, INK);
     c.globalAlpha = 1;
   }
-  box(c, x + 48, y + h - 124, w - 96, 84, 20, CARD, '#c9c3b8');
+  box(c, x + 48, y + h - 124, w - 96, 84, 20, CARD, '#cdc2b0');
   text(c, 'Ask about your bookings', x + 80, y + h - 71, `400 34px ${f.ui}`, FAINT);
   box(c, x + w - 118, y + h - 112, 60, 60, 14, INK);
   icon(c, 'up', x + w - 108, y + h - 102, 40, CARD);
@@ -408,7 +403,7 @@ function brief(c: Ctx, f: Fonts) {
     return `${s}…`;
   };
   const name = draft.name.trim(), email = draft.email.trim(), body = draft.message.trim();
-  box(c, x + 56, y + 112, 116, 116, 24, name ? ACCENT : '#d9d4ca');
+  box(c, x + 56, y + 112, 116, 116, 24, name ? ACCENT : '#e0d7c7');
   if (name) text(c, name[0].toUpperCase(), x + 114, y + 193, `600 68px ${f.ui}`, '#fff', 'center');
   else icon(c, 'person', x + 82, y + 138, 64, MUTED);
   c.font = `600 60px ${f.ui}`;
@@ -423,11 +418,11 @@ function brief(c: Ctx, f: Fonts) {
 
   // The three steps from the Process page. The first one lights up once there is something to talk about.
   const steps: [IconName, string][] = [['talk', 'Discovery'], ['build', 'Milestones'], ['launch', 'Launch']];
-  c.fillStyle = '#c9c3b8';
+  c.fillStyle = '#cdc2b0';
   c.fillRect(x + 100, y + 568, 700, 4);
   steps.forEach(([glyph, label], i) => {
     const sx = x + 56 + i * 340, on = i === 0 && !!body;
-    box(c, sx, y + 530, 84, 84, 18, on ? ACCENT : '#d9d4ca');
+    box(c, sx, y + 530, 84, 84, 18, on ? ACCENT : '#e0d7c7');
     icon(c, glyph, sx + 20, y + 550, 44, on ? '#fff' : MUTED);
     box(c, sx + 84, y + 550, 200, 44, 0, PAPER);
     text(c, label, sx + 102, y + 584, `500 32px ${f.ui}`, on ? INK : MUTED);

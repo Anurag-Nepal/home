@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Anek_Devanagari, Anek_Latin, JetBrains_Mono } from 'next/font/google';
+import Scroll from '@/components/Scroll';
 import './globals.css';
 
 // Anek is drawn as one design across scripts, so both spellings of the name match.
@@ -15,12 +16,12 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
 };
 
-export const viewport: Viewport = { themeColor: '#25313c' };
+export const viewport: Viewport = { themeColor: '#13212e' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${latin.variable} ${nepali.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body><Scroll />{children}</body>
     </html>
   );
 }

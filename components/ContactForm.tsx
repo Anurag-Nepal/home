@@ -24,16 +24,16 @@ export default function ContactForm({ subject = 'New project inquiry from anurag
     e.preventDefault();
     const el = e.currentTarget;
     const fields = Array.from(el.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]'));
-    let first: (typeof fields)[number] | undefined;
+    let first: (typeof fields)[number] | undefined, bads = 0;
     for (const f of fields) {
       const v = f.value.trim();
       const bad = !v || (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
       f.setAttribute('aria-invalid', String(bad));
-      if (bad) first ??= f;
+      if (bad) { first ??= f; bads++; }
     }
     if (first) {
-      const badEmail = first.type === 'email' && first.value.trim();
-      setStatus({ text: badEmail ? 'Please enter a valid email address.' : 'Please fill out all fields.', tone: 'error' });
+      const text = bads > 1 ? 'Please fill in the marked fields.' : first.type === 'email' ? 'Please enter a valid email address.' : 'Please fill in the marked field.';
+      setStatus({ text, tone: 'error' });
       first.focus();
       return;
     }
@@ -69,6 +69,8 @@ export default function ContactForm({ subject = 'New project inquiry from anurag
       onInput={(e) => {
         const field = e.target as HTMLInputElement;
         field.removeAttribute('aria-invalid');
+        // The message goes with the problem it was about.
+        if (status.tone === 'error' && !status.mailto && !form.current?.querySelector('[aria-invalid="true"]')) setStatus({ text: '' });
         updateDraft(field.name, field.value);
       }}
     >
@@ -79,18 +81,19 @@ export default function ContactForm({ subject = 'New project inquiry from anurag
       <input className="honeypot" type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="field">
         <label htmlFor="name">Name</label>
-        <input type="text" id="name" name="name" autoComplete="name" required maxLength={100} />
+        <input type="text" id="name" name="name" autoComplete="name" aria-describedby="form-status" required maxLength={100} />
       </div>
       <div className="field">
         <label htmlFor="email">Email</label>
-        <input type="email" id="email" name="email" autoComplete="email" required maxLength={150} />
+        <input type="email" id="email" name="email" autoComplete="email" aria-describedby="form-status" required maxLength={150} />
       </div>
       <div className="field field-wide">
         <label htmlFor="message">What are you building?</label>
-        <textarea id="message" name="message" rows={4} required maxLength={5000} />
+        <textarea id="message" name="message" rows={4} aria-describedby="form-status" required maxLength={5000} />
       </div>
       <button className="btn btn-primary" type="submit" disabled={busy}>{busy ? 'Sending' : 'Send message'} <Icon name="send" /></button>
-      <p className="form-status" role="status" aria-live="polite">
+      <p className="form-status" id="form-status" role="status" aria-live="polite" data-tone={status.tone}>
+        {status.tone && <Icon name={status.tone === 'ok' ? 'available' : 'warning'} />}
         {status.text} {status.mailto && <a href={status.mailto}>Send it by email instead</a>}
       </p>
     </form>
